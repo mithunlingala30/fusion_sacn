@@ -5,7 +5,7 @@ services:
     rootDir: backend
     dockerfilePath: ./Dockerfile
     region: singapore # Closest Render region to India
-    plan: standard # 2 GB RAM recommended for PyTorch + ResNet-50
+    plan: standard # 2 GB RAM recommended for PyTorch + ResNet-18
     healthCheckPath: /api/health
     envVars:
       - key: AUTH_REQUIRED

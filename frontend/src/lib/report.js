@@ -89,7 +89,7 @@ export async function downloadDetailedReport(record, { images = {}, locale = "en
   const imgItems = [
     { label: "CT Input", sub: sizeStr, data: ctData, accent: [79, 70, 229] },
     { label: "MRI Input", sub: sizeStr, data: mriData, accent: [192, 38, 211] },
-    { label: "Fused Output", sub: "Wavelet + ResNet-50", data: fusedData, accent: [6, 182, 212] },
+    { label: "Fused Output", sub: "Wavelet + ResNet-18", data: fusedData, accent: [6, 182, 212] },
   ];
   const cardW = (cw - 8) / 3; // 58mm
   const cardH = 60;
@@ -245,7 +245,7 @@ export async function downloadDetailedReport(record, { images = {}, locale = "en
   const regText = reg.applied
     ? `Applied (${reg.rotation_deg ?? 0} deg, ${reg.scale ?? 1}x)`
     : reg.note || "Not needed (aligned)";
-  const model = record.model?.backbone || record.model?.name || "ResNet-50 + Wavelet";
+  const model = record.model?.backbone || record.model?.name || "ResNet-18 + Wavelet";
   const temp = record.params?.softmax_temperature ?? "—";
 
   const leftBox = [

@@ -25,7 +25,7 @@ flowchart LR
 
 ## Key Features
 
-- **CT–MRI Fusion Pipeline**: Automatic image registration (rotation & scale alignment) paired with Wavelet + ResNet-50 deep feature fusion.
+- **CT–MRI Fusion Pipeline**: Automatic image registration (rotation & scale alignment) paired with **Wavelet + ResNet-18** deep feature fusion (early pretrained ResNet-18 layers extract per-subband activity maps across `LL`, `LH`, `HL`, and `HH` with no training required).
 - **Interactive Results & Quality Metrics**: Side-by-side viewer, before/after swipe comparison, zoom controls, and SSIM, PSNR, Entropy, and Mutual Information gauges.
 - **Rich PDF & JSON Reports**: One-click downloadable A4 PDF reports (`jspdf`) containing CT/MRI/Fused images, metric breakdowns, registration parameters, and disclaimers, plus raw JSON export.
 - **Multilingual UI & AI Assistant**: Full English, Hindi, and Telugu support (`i18n/`) with a Groq-powered FusionBot assistant.

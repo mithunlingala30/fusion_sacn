@@ -19,8 +19,8 @@ RUN pip install torch torchvision --index-url https://download.pytorch.org/whl/c
 COPY requirements.txt .
 RUN pip install -r requirements.txt
 
-# Pre-cache ResNet-50 ImageNet weights so cold starts on Render are fast
-RUN python -c "import torchvision.models as m; m.resnet50(weights=m.ResNet50_Weights.DEFAULT)"
+# Pre-cache ResNet-18 ImageNet weights so cold starts on Render are fast
+RUN python -c "import torchvision.models as m; m.resnet18(weights=m.ResNet18_Weights.IMAGENET1K_V1)"
 
 COPY . .
 
