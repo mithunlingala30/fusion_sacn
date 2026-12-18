@@ -5,6 +5,7 @@ import { Alert, Button, Card, CardHead, EmptyState, Loading, PageHeader } from "
 import { useI18n } from "@/context/I18nContext";
 import { useToast } from "@/context/ToastContext";
 import { downloadBlob } from "@/lib/api";
+import { downloadDetailedReport } from "@/lib/report";
 import { avg, formatDate, formatDuration, num, shortId } from "@/lib/format";
 import { useDocumentTitle, useHistory } from "@/lib/hooks";
 import { Link } from "react-router";
@@ -41,6 +42,11 @@ export default function Reports() {
     const { images: _i, thumbnail: _t, ...report } = r;
     downloadBlob(new Blob([JSON.stringify(report, null, 2)], { type: "application/json" }), `fusionscan_${shortId(r.id)}_report.json`);
     toast.success(t("rep.json"));
+  }
+
+  async function downloadFull(r) {
+    await downloadDetailedReport(r, { locale });
+    toast.success("PDF report downloaded");
   }
 
   const averages = [
@@ -99,9 +105,15 @@ export default function Reports() {
                   <span className="chip-icon chip-icon--sm"><Activity /></span>
                   <div>
                     <strong>{shortId(r.id)}</strong>
-                    <small>{formatDate(r.created_at, locale)} · SSIM {num(r.metrics?.ssim_avg, 3)}</small>
+                    <small>
+                      {formatDate(r.created_at, locale)} · SSIM {num(r.metrics?.ssim_avg, 3)} · PSNR {num(r.metrics?.psnr_avg, 1)} dB · MI {num(r.metrics?.mutual_information, 2)} · {formatDuration(r.timings_ms?.total_ms)} · {r.registration?.applied ? t("res.reg.applied") : t("res.reg.notNeeded")}
+                    </small>
                   </div>
-                  <Button size="sm" icon={FileDown} onClick={() => download(r)}>{t("rep.json")}</Button>
+                  <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                    <Button size="sm" to={`/app/results/${r.id}`}>{t("hist.view")}</Button>
+                    <Button size="sm" variant="primary" icon={FileText} onClick={() => downloadFull(r)}>PDF Report</Button>
+                    <Button size="sm" icon={FileDown} onClick={() => download(r)}>{t("rep.json")}</Button>
+                  </div>
                 </li>
               ))}
             </ul>

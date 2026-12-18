@@ -6,6 +6,7 @@ import { Alert, Badge, Button, Card, CardHead, EmptyState, Loading, PageHeader, 
 import { useI18n } from "@/context/I18nContext";
 import { useToast } from "@/context/ToastContext";
 import { api, downloadBlob } from "@/lib/api";
+import { downloadDetailedReport } from "@/lib/report";
 import { formatDate, formatDuration, num, shortId } from "@/lib/format";
 import { useAuthedImage, useDocumentTitle, useErrorText } from "@/lib/hooks";
 
@@ -140,6 +141,13 @@ export default function Results() {
     downloadBlob(new Blob([JSON.stringify(report, null, 2)], { type: "application/json" }), `fusionscan_${shortId(record.id)}_report.json`);
     toast.success(t("rep.json"));
   }
+  async function downloadFullReport() {
+    await downloadDetailedReport(record, {
+      images: { ct: imgs.ct.src, mri: imgs.mri.src, fused: imgs.fused.src },
+      locale,
+    });
+    toast.success("PDF report downloaded");
+  }
 
   const metrics = [
     { k: "ssim", value: m.ssim_avg, ring: m.ssim_avg, text: num(m.ssim_avg, 3), sub: `CT ${num(m.ssim_ct, 3)} · MRI ${num(m.ssim_mri, 3)}`, tone: "brand" },
@@ -157,6 +165,7 @@ export default function Results() {
         actions={
           <>
             <Button icon={FileDown} onClick={exportReport}>{t("res.export")}</Button>
+            <Button icon={FileDown} onClick={downloadFullReport}>PDF Report</Button>
             <Button variant="primary" icon={Download} onClick={downloadOutput}>{t("res.download")}</Button>
           </>
         }
