@@ -92,7 +92,7 @@ export const api = {
     form.append("ct", ct);
     form.append("mri", mri);
     form.append("registration", registration);
-    form.append("include_subbands", "false");
+    form.append("include_subbands", "true");
     return request("/fuse", { method: "POST", body: form }, { timeoutMs: 90000, retries: 1 }).then(json);
   },
 

@@ -88,6 +88,16 @@
 .tech__no { font-size: var(--fs-sm); font-weight: 800; color: var(--muted); }
 .tech__list div { flex: 1; } .tech__list strong { display: block; } .tech__list small { color: var(--muted); }
 .tech__check { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; color: #fff; background: var(--g-mint); } .tech__check svg { width: 16px; height: 16px; }
+.tech-compare { grid-column: 1 / -1; display: grid; gap: 16px; padding: 28px; }
+.tech-compare__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.tech-compare__head h3 { font-size: var(--fs-xl); }
+.tech-bars { display: grid; gap: 14px; }
+.tech-bar { display: grid; gap: 6px; }
+.tech-bar__row { display: flex; justify-content: space-between; gap: 12px; font-size: var(--fs-sm); }
+.tech-bar__row span { color: var(--muted); font-weight: 600; }
+.tech-bar__vgg i { background: var(--muted); opacity: 0.45; }
+.tech-compare__note { color: var(--text-2); font-size: var(--fs-sm); margin: 0; }
+.tech-compare__cite { color: var(--muted); font-size: var(--fs-xs); font-weight: 600; }
 
 .cta { position: relative; overflow: hidden; width: min(1240px, calc(100% - 32px)); margin: 88px auto 0; padding: 56px 56px; border-radius: var(--r-xl); color: #fff; background: var(--g-night); display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; box-shadow: var(--raise-lg); }
 .cta__orb { position: absolute; right: -80px; top: -120px; width: 380px; height: 380px; border-radius: 50%; background: radial-gradient(circle, rgba(192, 38, 211, .55), transparent 68%); }
@@ -201,6 +211,10 @@
 .option[aria-checked="true"] { box-shadow: var(--inset); outline: 2px solid color-mix(in srgb, var(--violet) 55%, transparent); }
 .option[aria-checked="true"] .option__tick { color: #fff; background: var(--g-brand); box-shadow: none; }
 .pipeline { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.pipe-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px; }
+.pipe-chips__item { display: inline-flex; align-items: center; gap: 8px; }
+.pipe-chips__arrow { color: var(--muted); font-weight: 700; font-size: var(--fs-sm); }
+.pipe-chip { padding: 6px 12px; border-radius: 99px; background: var(--bg); box-shadow: var(--raise-xs); font-size: var(--fs-xs); font-weight: 700; color: var(--text-2); }
 .pipeline li { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: var(--r-sm); box-shadow: var(--inset-sm); }
 .pipeline svg { width: 22px; height: 22px; color: var(--violet); flex: none; }
 .pipeline small { display: block; color: var(--muted); font-size: var(--fs-xs); } .pipeline strong { font-size: var(--fs-sm); }
@@ -240,6 +254,13 @@
 .ring__label strong { font-size: 1.35rem; font-weight: 800; } .ring__label small { font-size: var(--fs-xs); color: var(--muted); font-weight: 700; }
 .disclaimer { align-self: start; display: flex; align-items: center; gap: 16px; } .disclaimer p { color: var(--text-2); font-size: var(--fs-sm); }
 .avg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.subbands-weights { margin-top: 20px; padding-top: 18px; border-top: 1px solid color-mix(in srgb, var(--sh-dark) 55%, transparent); display: grid; gap: 14px; }
+.subbands-weights__title { font-size: var(--fs-sm); font-weight: 700; color: var(--text); }
+.subband-weight { display: grid; gap: 6px; padding: 12px 14px; border-radius: var(--r-sm); box-shadow: var(--inset-sm); }
+.subband-weight__head { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: var(--fs-xs); }
+.subband-weight__head strong { font-size: var(--fs-sm); color: var(--text); }
+.subband-weight__head span { color: var(--muted); font-weight: 600; }
+.subbands-note { color: var(--muted); font-size: var(--fs-sm); text-align: center; padding: 6px 0; }
 
 /* ---------------- History / lists ---------------- */
 .filters { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 16px 20px; }
@@ -339,6 +360,8 @@
   .legal__card { padding: 24px; }
   .section { padding-top: 64px; }
   .avg-grid { grid-template-columns: 1fr 1fr; }
+  .gauges-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tech-compare { padding: 20px; }
 }
 
 @media print {

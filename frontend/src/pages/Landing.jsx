@@ -160,6 +160,31 @@ export default function Landing() {
               </li>
             ))}
           </ul>
+          <article className="card tech-compare">
+            <div className="tech-compare__head">
+              <h3>{t("landing.tech.cmp.title")}</h3>
+              <span className="pill">{t("landing.tech.cmp.badge")}</span>
+            </div>
+            <div className="tech-bars">
+              <div className="tech-bar">
+                <div className="tech-bar__row">
+                  <strong>{t("landing.tech.cmp.resnet")}</strong>
+                  <span>{t("landing.tech.cmp.resnetVal")}</span>
+                </div>
+                <div className="meter"><i style={{ width: "8%" }} /></div>
+              </div>
+              <div className="tech-bar">
+                <div className="tech-bar__row">
+                  <strong>{t("landing.tech.cmp.vgg")}</strong>
+                  <span>{t("landing.tech.cmp.vggVal")}</span>
+                </div>
+                <div className="meter tech-bar__vgg"><i style={{ width: "100%" }} /></div>
+              </div>
+            </div>
+            <p className="tech-compare__note">{t("landing.tech.cmp.p1")}</p>
+            <p className="tech-compare__note">{t("landing.tech.cmp.p2")}</p>
+            <small className="tech-compare__cite">{t("landing.tech.cmp.cite")}</small>
+          </article>
         </section>
 
         {/* ---------------- CTA ---------------- */}

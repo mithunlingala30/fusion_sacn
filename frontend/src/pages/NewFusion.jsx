@@ -116,6 +116,14 @@ export default function NewFusion() {
 
           <Card>
             <CardHead eyebrow="3 / 3" title={t("fuse.step3")} sub={t("fuse.step3.sub")} />
+            <div className="pipe-chips" aria-label={t("fuse.step3")}>
+              {["s1", "s2", "s3", "s4", "s5"].map((s, i) => (
+                <span key={s} className="pipe-chips__item">
+                  {i > 0 && <span className="pipe-chips__arrow" aria-hidden="true">→</span>}
+                  <span className="pipe-chip">{t(`fuse.pipe.${s}`)}</span>
+                </span>
+              ))}
+            </div>
             <ul className="pipeline">
               {pipeline.map(([k, v, Icon]) => (
                 <li key={k}><Icon /><div><small>{t(k)}</small><strong>{t(v)}</strong></div></li>
