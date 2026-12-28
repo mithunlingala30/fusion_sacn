@@ -31,7 +31,7 @@ class Settings(BaseSettings):
 
     # --- chatbot ---
     groq_api_key: str | None = None
-    chat_model: str = "llama-3.3-70b-versatile"
+    chat_model: str = "openai/gpt-oss-120b"
 
     @property
     def cors_origin_list(self) -> list[str]:

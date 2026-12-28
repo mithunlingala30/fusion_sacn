@@ -144,6 +144,14 @@ async def answer(settings: Settings, message: str, language: str, history: list[
                 json=payload,
                 headers=headers,
             )
+            if resp.status_code == 404 and payload["model"] != "openai/gpt-oss-20b":
+                log.warning("Groq model %s unavailable, falling back to openai/gpt-oss-20b", payload["model"])
+                payload = {**payload, "model": "openai/gpt-oss-20b"}
+                resp = await client.post(
+                    "https://api.groq.com/openai/v1/chat/completions",
+                    json=payload,
+                    headers=headers,
+                )
             resp.raise_for_status()
             data = resp.json()
     except httpx.HTTPError as exc:
